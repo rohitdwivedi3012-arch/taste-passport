@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Food Passport — Table picks</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter+Tight:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#08080A}
+.dish{display:flex;gap:10px;align-items:flex-start;width:100%;min-height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+a{color:#E3C38B}a:hover{color:#F3DDB0}
+.fp-foil{background:linear-gradient(115deg,#7A5A2E 0%,#E9CF9D 28%,#A57E45 48%,#F3DDB0 66%,#8C6A3A 100%)}
+.fp-leather{background-color:#15130F;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,0.018) 0 2px,transparent 2px 6px)}
+.cta{display:flex;align-items:center;justify-content:space-between;width:100%;height:60px;box-sizing:border-box;border-radius:18px;background:#F4F1EA;color:#0A0A0B;padding:0 8px 0 24px;font:600 17px 'Inter Tight',system-ui,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .15s ease;flex:none}
+.cta:hover{color:#0A0A0B}.cta:active{transform:scale(0.98)}
+.cta .ck{width:44px;height:44px;border-radius:13px;background:#0A0A0B;display:flex;align-items:center;justify-content:center;flex:none}
+.cta.gold{background:#E3C38B}
+.off{height:60px;border-radius:18px;background:#16161A;border:1px dashed rgba(255,255,255,0.12);color:#8A8781;display:flex;align-items:center;justify-content:center;font:500 14px 'Inter Tight',sans-serif;flex:none}
+.sec{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;box-sizing:border-box;border-radius:16px;background:#131316;border:1px solid rgba(255,255,255,0.1);color:#F4F1EA;font:600 15px 'Inter Tight',sans-serif;text-decoration:none;cursor:pointer;padding:0 16px}
+.sec:hover{color:#F4F1EA;border-color:rgba(227,195,139,0.4)}
+.ghost{display:flex;align-items:center;justify-content:center;min-height:44px;color:#E3C38B;font:500 14px 'Inter Tight',sans-serif;text-decoration:none;background:none;border:0;cursor:pointer;padding:0 8px}
+.mono{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1.5px;color:#8A8781}
+.h1{margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:38px;line-height:1.02;letter-spacing:-0.3px}
+.h1 i{color:#E3C38B}
+.p{margin:0;font-size:15px;line-height:1.45;color:#A09D96}
+.card{border-radius:16px;background:#131316;border:1px solid rgba(255,255,255,0.08)}
+.pill{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,0.1);background:#0F0F12;color:#D8D4CC;font:500 14px 'Inter Tight',sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px;box-sizing:border-box}
+.pill.on{background:#2A2418;border-color:#E3C38B;color:#F3DDB0}
+.pill.x{text-decoration:line-through;color:#6E6B66}
+.fld{width:100%;box-sizing:border-box;height:58px;border-radius:16px;background:#131316;border:1px solid rgba(255,255,255,0.08);padding:0 18px;color:#F4F1EA;font:500 17px 'Inter Tight',sans-serif;outline:none}
+.fld:focus{border-color:#E3C38B}
+.back{width:44px;height:44px;margin-left:-12px;display:flex;align-items:center;justify-content:center}
+.row{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;padding:12px 14px;border-radius:16px;border:1px solid rgba(255,255,255,0.08);background:#131316;color:#F4F1EA;font:inherit;text-align:left;cursor:pointer}
+.qb{width:36px;height:36px;border:0;background:transparent;color:#E3C38B;font:600 18px 'Inter Tight',sans-serif;cursor:pointer}
+.add{height:36px;padding:0 16px;border-radius:12px;border:1px solid #E3C38B;background:#16161A;color:#E3C38B;font:600 13px 'Inter Tight',sans-serif;letter-spacing:1px;cursor:pointer}
+.scroll{flex:1;min-height:0;overflow-y:auto;margin:0 -24px;padding:0 24px;scrollbar-width:none}
+.vm{width:12px;height:12px;flex:none;box-sizing:border-box;border:1.5px solid;border-radius:2px;display:inline-flex;align-items:center;justify-content:center}
+.vm span{width:5px;height:5px;border-radius:50%}
+.tick{width:22px;height:22px;flex:none;box-sizing:border-box;border-radius:7px;display:flex;align-items:center;justify-content:center}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #E3C38B;outline-offset:3px}
+@keyframes fpStamp{0%{transform:scale(1.6) rotate(-8deg);opacity:0}60%{transform:scale(0.94) rotate(-8deg);opacity:1}100%{transform:scale(1) rotate(-8deg);opacity:1}}
+.fp-stamp{animation:fpStamp .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes fpUp{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
+.fp-up{animation:fpUp .3s ease both}
+@media (prefers-reduced-motion:reduce){.fp-stamp,.fp-up{animation:none}}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 20px 24px 28px; background: #08080A; font-family: 'Inter Tight', system-ui, sans-serif; color: #F4F1EA; display: flex; flex-direction: column; gap: 16px; overflow: hidden">
+<div style="display: flex; align-items: center; justify-content: space-between; height: 44px; flex: none">
+<a class="back" href="Mood.dc.html" aria-label="Back"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M14 4l-7 7 7 7" stroke="#F4F1EA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+<span class="mono">TABLE 12 · 5 PEOPLE</span>
+<a href="Mood.dc.html" class="mono" style="color: #E3C38B; text-decoration: none">MOOD</a>
+</div>
+<div style="display: flex; gap: 6px; flex: none"><sc-for list="{{ tabs }}" as="t" hint-placeholder-count="2"><button type="button" class="{{ t.cls }}" onClick="{{ t.pick }}" aria-pressed="{{ t.on }}" style="flex: 1; justify-content: center">{{ t.label }}</button></sc-for></div>
+<div class="scroll"><div style="display: flex; flex-direction: column; gap: 8px; padding-bottom: 10px">
+<sc-if value="{{ isPicks }}" hint-placeholder-val="{{ true }}">
+<div class="fp-leather" style="border-radius: 18px; border: 1px solid rgba(227,195,139,0.3); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px"><span class="mono" style="color: #E3C38B">CURATED · A MEAL FOR ALL 5</span><span style="font-size: 14px; line-height: 1.45">2× Paneer Tikka · 2× Dal Makhani · 2× Chana Masala · 3× Jeera Rice</span><div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 13px; color: #A09D96">Everyone can eat every dish · ₹{{ mealPrice }}</span><button type="button" class="add" onClick="{{ addMeal }}">{{ mealBtn }}</button></div></div>
+<span class="mono" style="margin-top: 6px">RANKED FOR YOUR TABLE · TAP + TO ADD</span>
+</sc-if>
+<sc-if value="{{ isMenu }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none"><sc-for list="{{ cats }}" as="t" hint-placeholder-count="5"><button type="button" class="{{ t.cls }}" onClick="{{ t.pick }}" aria-pressed="{{ t.on }}" style="flex: none">{{ t.label }}</button></sc-for></div>
+<div style="display: flex; gap: 6px"><button type="button" class="{{ vegCls }}" onClick="{{ toggleVeg }}" aria-pressed="{{ vegOn }}">Veg only</button><button type="button" class="{{ allCls }}" onClick="{{ toggleAll }}" aria-pressed="{{ allOn }}">Suits all 5</button></div>
+</sc-if>
+<sc-for list="{{ items }}" as="d" hint-placeholder-count="5">
+<div class="card" style="padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; opacity: {{ d.op }}">
+<button type="button" class="dish" onClick="{{ d.open }}"><span class="vm" style="border-color: {{ d.vc }}; margin-top: 4px"><span style="background: {{ d.vc }}"></span></span><span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 600">{{ d.name }}</span><span style="font-size: 12px; color: {{ d.fitC }}">{{ d.fit }}</span></span><span style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px"><span style="font-weight: 600">₹{{ d.price }}</span><span class="mono" style="font-size: 9.5px; color: #E3C38B">DETAILS ›</span></span></button>
+<span style="font-size: 13px; color: #A09D96">{{ d.reason }}</span>
+<div style="display: flex; justify-content: space-between; align-items: center"><span class="mono">{{ d.meta }}</span>
+<sc-if value="{{ d.canAdd }}" hint-placeholder-val="{{ true }}"><span style="display: flex; align-items: center; border: 1px solid #E3C38B; border-radius: 12px; height: 36px"><button type="button" class="qb" onClick="{{ d.dec }}" aria-label="One less" style="opacity: {{ d.decOp }}">−</button><span style="min-width: 22px; text-align: center; font-weight: 600; color: #E3C38B">{{ d.q }}</span><button type="button" class="qb" onClick="{{ d.inc }}" aria-label="One more">+</button></span></sc-if>
+<sc-if value="{{ d.blocked }}" hint-placeholder-val="{{ false }}"><span class="mono" style="color: #FF8A7A">BLOCKED FOR YOU</span></sc-if>
+</div></div>
+</sc-for>
+</div></div>
+<div style="flex: none; display: flex; flex-direction: column; gap: 6px">
+<sc-if value="{{ hasCart }}" hint-placeholder-val="{{ true }}"><a class="cta" href="Review.dc.html">{{ cartLabel }}<span class="ck"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 9h10M10 5l4 4-4 4" stroke="#E3C38B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a></sc-if>
+<sc-if value="{{ noCart }}" hint-placeholder-val="{{ false }}"><div class="off">Add dishes to start the table's order</div></sc-if>
+</div>
+<sc-if value="{{ hasOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 20; display: flex; flex-direction: column; background: rgba(0,0,0,0.62)">
+<button type="button" onClick="{{ close }}" aria-label="Close dish details" style="flex: 1; min-height: 44px; border: 0; background: transparent; cursor: pointer"></button>
+<div class="fp-up" role="dialog" aria-label="{{ sh.name }}" style="flex: none; height: 92%; background: #131316; border-radius: 24px 24px 0 0; border-top: 1px solid rgba(255,255,255,0.1); display: flex; flex-direction: column; overflow: hidden">
+<div style="position: relative; height: 210px; flex: none; background: radial-gradient(circle at 50% 55%, #2A2622 0%, #131316 72%); display: flex; align-items: center; justify-content: center">
+<svg width="176" height="176" viewBox="0 0 200 200" aria-hidden="true"><ellipse cx="100" cy="186" rx="70" ry="8" fill="#000" opacity="0.35"></ellipse>
+<g opacity="{{ sh.plateOp }}"><circle cx="100" cy="100" r="88" fill="#E9E3D8"></circle><circle cx="100" cy="100" r="72" fill="#F6F2EA" stroke="#D6CEC0" stroke-width="2"></circle><ellipse cx="100" cy="104" rx="54" ry="46" fill="{{ sh.c1 }}"></ellipse><ellipse cx="88" cy="94" rx="30" ry="20" fill="{{ sh.c2 }}" opacity="0.55"></ellipse><circle cx="122" cy="88" r="9" fill="{{ sh.c2 }}"></circle><circle cx="80" cy="120" r="7" fill="{{ sh.c2 }}"></circle><circle cx="114" cy="122" r="4" fill="#5E9E4B"></circle><circle cx="96" cy="80" r="3.5" fill="#5E9E4B"></circle><circle cx="134" cy="108" r="3" fill="#5E9E4B"></circle></g>
+<g opacity="{{ sh.glassOp }}"><path d="M62 30h76l-10 146a8 8 0 0 1-8 7H80a8 8 0 0 1-8-7z" fill="#FFFFFF" opacity="0.12" stroke="#F4F1EA" stroke-width="2"></path><path d="M68 70h64l-7 104a6 6 0 0 1-6 5H81a6 6 0 0 1-6-5z" fill="{{ sh.c1 }}"></path><ellipse cx="100" cy="70" rx="32" ry="5" fill="{{ sh.c2 }}"></ellipse><circle cx="92" cy="110" r="3" fill="#FFFFFF" opacity="0.5"></circle><circle cx="108" cy="140" r="2.5" fill="#FFFFFF" opacity="0.5"></circle></g></svg>
+<button type="button" onClick="{{ close }}" aria-label="Close dish details" style="position: absolute; right: 12px; top: 12px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.14); background: rgba(8,8,10,0.7); cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="#F4F1EA" stroke-width="1.8" stroke-linecap="round"></path></svg></button>
+<span class="mono" style="position: absolute; left: 16px; bottom: 10px; font-size: 9.5px; color: #8A8781">ILLUSTRATION · DISH PHOTO GOES HERE</span>
+</div>
+<div style="flex: 1; min-height: 0; overflow-y: auto; padding: 16px 22px 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: flex-start; gap: 10px"><span class="vm" style="border-color: {{ sh.vc }}; margin-top: 9px"><span style="background: {{ sh.vc }}"></span></span><span style="flex: 1; font-family: 'Instrument Serif', serif; font-size: 30px; line-height: 1.05">{{ sh.name }}</span><span style="font-size: 18px; font-weight: 600; margin-top: 6px">₹{{ sh.price }}</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><span class="pill" style="min-height: 28px">{{ sh.vegLabel }}</span><span class="pill" style="min-height: 28px">{{ sh.spice }}</span><sc-if value="{{ sh.best }}" hint-placeholder-val="{{ false }}"><span class="pill on" style="min-height: 28px">Bestseller</span></sc-if></div>
+<div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px">
+<div class="card" style="padding: 10px; display: flex; flex-direction: column; gap: 4px"><span class="mono" style="font-size: 9.5px">PORTION</span><span style="font-size: 13px; font-weight: 600; line-height: 1.25">{{ sh.portion }}</span></div>
+<div class="card" style="padding: 10px; display: flex; flex-direction: column; gap: 4px"><span class="mono" style="font-size: 9.5px">SERVES</span><span style="font-size: 13px; font-weight: 600">{{ sh.serves }}</span></div>
+<div class="card" style="padding: 10px; display: flex; flex-direction: column; gap: 4px"><span class="mono" style="font-size: 9.5px">READY IN</span><span style="font-size: 13px; font-weight: 600">{{ sh.prep }}</span></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span class="mono">INGREDIENTS</span><div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{ sh.ings }}" as="g" hint-placeholder-count="5"><span style="height: 28px; padding: 0 10px; border-radius: 999px; background: #1C1C20; border: 1px solid rgba(255,255,255,0.08); font-size: 12.5px; display: inline-flex; align-items: center">{{ g.t }}</span></sc-for></div></div>
+<div style="display: flex; align-items: center; gap: 8px"><span class="mono">ALLERGENS</span><span style="font-size: 13px; color: {{ sh.allC }}">{{ sh.allergens }}</span></div>
+<div class="card" style="padding: 12px 14px; display: flex; flex-direction: column; gap: 4px"><span class="mono">AT YOUR TABLE</span><span style="font-size: 14px; font-weight: 600; color: {{ sh.fitC }}">{{ sh.fit }}</span><span style="font-size: 13px; color: #A09D96; line-height: 1.4">{{ sh.reason }}</span></div>
+<sc-if value="{{ sh.notAdded }}" hint-placeholder-val="{{ true }}"><button type="button" class="cta" onClick="{{ sh.add }}" style="border: 0; cursor: pointer">Add to the table order · ₹{{ sh.price }}<span class="ck"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 9h10M10 5l4 4-4 4" stroke="#F4F1EA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></button></sc-if>
+<sc-if value="{{ sh.added }}" hint-placeholder-val="{{ false }}"><div style="display: flex; gap: 10px; align-items: center"><span style="display: flex; align-items: center; border: 1px solid #E3C38B; border-radius: 14px; height: 52px"><button type="button" class="qb" onClick="{{ sh.dec }}" aria-label="One less" style="height: 50px; width: 48px">−</button><span style="min-width: 28px; text-align: center; font-weight: 600; font-size: 17px; color: #E3C38B">{{ sh.q }}</span><button type="button" class="qb" onClick="{{ sh.inc }}" aria-label="One more" style="height: 50px; width: 48px">+</button></span><button type="button" class="sec" onClick="{{ close }}" style="flex: 1; min-height: 52px">Done</button></div></sc-if>
+<sc-if value="{{ sh.blocked }}" hint-placeholder-val="{{ false }}"><div class="card" style="padding: 12px 14px; border-color: rgba(255,138,122,0.45); font-size: 13px; line-height: 1.45; color: #FFB4A9"><b style="color: #FF8A7A">Blocked for you.</b> {{ sh.allergens }}. Others at the table can still order it.</div></sc-if>
+</div>
+</div></div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const DINERS = [
+  { id: 'A', name: 'Aarav', you: true, color: '#FFC24B', veg: false, allergy: 'peanuts', mild: false, likes: ['smoky', 'spicy', 'tandoor'], src: 'Passport' },
+  { id: 'M', name: 'Meera', color: '#9CC5FF', veg: true, allergy: '', mild: false, likes: ['creamy', 'paneer'], src: 'Passport · invite' },
+  { id: 'K', name: 'Kabir', color: '#B8E986', veg: false, allergy: '', mild: true, likes: ['creamy', 'light'], src: 'Guest · 3 answers' },
+  { id: 'Z', name: 'Zoya', color: '#F5A3C7', veg: false, allergy: 'gluten', mild: false, likes: ['tangy', 'smoky'], src: 'Guest · 3 answers' },
+  { id: 'I', name: 'Ishaan', color: '#D9D9D9', veg: false, allergy: '', mild: false, likes: [], src: 'No phone · added by Aarav' },
+];
+const V = true, N = false, E = 'egg';
+const MENU = [
+  ['starters', 'pt', 'Paneer Tikka', 389, V, 1, 1, 'Dairy', 'starter', 'smoky tandoor paneer creamy'],
+  ['starters', 'hk', 'Hara Bhara Kebab', 299, V, 0, 1, 'Gluten', 'starter', 'light'],
+  ['starters', 'pc', 'Masala Peanut Chaat', 199, V, 0, 1, 'Peanuts', 'starter', 'tangy'],
+  ['starters', 'tc', 'Tandoori Chicken (half)', 429, N, 1, 2, 'Dairy', 'starter', 'smoky tandoor spicy'],
+  ['starters', 'af', 'Amritsari Fish', 459, N, 0, 1, 'Fish', 'starter', 'tangy'],
+  ['starters', 'ck', 'Chicken Seekh Kebab', 399, N, 0, 2, '', 'starter', 'smoky spicy tandoor'],
+  ['mains', 'dm', 'Dal Makhani', 349, V, 1, 0, 'Dairy', 'main', 'creamy'],
+  ['mains', 'mk', 'Malai Kofta', 369, V, 0, 0, 'Dairy, tree nuts', 'main', 'creamy paneer'],
+  ['mains', 'cm', 'Chana Masala', 299, V, 0, 1, '', 'main', 'tangy light'],
+  ['mains', 'bc', 'Butter Chicken', 449, N, 1, 1, 'Dairy, tree nuts', 'main', 'creamy'],
+  ['mains', 'rj', 'Mutton Rogan Josh', 529, N, 0, 3, '', 'main', 'spicy'],
+  ['mains', 'ec', 'Egg Curry', 279, E, 0, 2, 'Egg', 'main', 'spicy'],
+  ['breads', 'bn', 'Butter Naan basket', 199, V, 1, 0, 'Gluten, dairy', 'bread', 'tandoor'],
+  ['breads', 'tr', 'Tandoori Roti', 49, V, 0, 0, 'Gluten', 'bread', 'tandoor light'],
+  ['breads', 'jr', 'Jeera Rice', 229, V, 0, 0, '', 'rice', 'light'],
+  ['breads', 'cb', 'Chicken Biryani', 449, N, 1, 2, 'Dairy', 'main', 'spicy'],
+  ['desserts', 'gj', 'Gulab Jamun (2)', 149, V, 1, 0, 'Gluten, dairy', 'sweet', ''],
+  ['desserts', 'rm', 'Rasmalai (2)', 179, V, 0, 0, 'Dairy, tree nuts', 'sweet', 'creamy'],
+  ['desserts', 'kf', 'Kesar Pista Kulfi', 159, V, 0, 0, 'Dairy, tree nuts', 'sweet', 'creamy'],
+  ['drinks', 'ml', 'Masala Lassi', 129, V, 0, 0, 'Dairy', 'drink', 'tangy'],
+  ['drinks', 'mg', 'Mango Lassi', 159, V, 1, 0, 'Dairy', 'drink', 'creamy'],
+  ['drinks', 'ns', 'Fresh Lime Soda', 99, V, 0, 0, '', 'drink', 'tangy light'],
+  ['drinks', 'ch', 'Masala Chai', 79, V, 0, 0, 'Dairy', 'drink', ''],
+  ['drinks', 'wb', 'Mineral Water (1 L)', 60, V, 0, 0, '', 'drink', ''],
+].map(([cat, id, name, price, veg, best, spice, allergens, kind, tags]) => ({ cat, id, name, price, veg, best: !!best, spice, allergens, kind, tags: tags ? tags.split(' ') : [] }));
+const ETA = { starter: 15, main: 20, bread: 10, rice: 12, sweet: 8, drink: 5 };
+function blocks(d, p) {
+  if (p.veg && d.veg !== true) return 'vegetarian';
+  if (p.allergy && d.allergens.toLowerCase().indexOf(p.allergy) >= 0) return 'no ' + p.allergy;
+  return '';
+}
+function personal(d, p) {
+  let s = 60 + (d.best ? 8 : 0);
+  p.likes.forEach((l) => { if (d.tags.indexOf(l) >= 0) s += 12; });
+  if (p.mild && d.spice >= 2) s -= 25;
+  return Math.max(10, Math.min(98, s));
+}
+function fit(d) {
+  const eaters = DINERS.filter((p) => !blocks(d, p)), out = DINERS.filter((p) => blocks(d, p));
+  const avg = eaters.length ? eaters.reduce((a, p) => a + personal(d, p), 0) / eaters.length : 0;
+  const score = Math.round(avg * eaters.length / DINERS.length);
+  const label = out.length === 0 ? 'Suits all 5' : 'Suits ' + eaters.length + ' of 5 · not ' + out.map((p) => p.name + ' (' + blocks(d, p) + ')').join(', ');
+  const likers = eaters.filter((p) => p.likes.some((l) => d.tags.indexOf(l) >= 0)).map((p) => p.name);
+  const tag = d.tags.find((t) => eaters.some((p) => p.likes.indexOf(t) >= 0));
+  const reason = likers.length && tag ? 'Because ' + likers.slice(0, 2).join(' and ') + (likers.length > 2 ? ' + ' + (likers.length - 2) : '') + ' like ' + tag + ' food' : (d.best ? 'A bestseller here' : 'Safe for everyone who can eat it');
+  return { score, label, all: out.length === 0, youOut: blocks(d, DINERS[0]), reason, eaters: eaters.length };
+}
+function vegMark(d) { return d.veg === true ? '#4CC38A' : d.veg === 'egg' ? '#F2B33D' : '#E5484D'; }
+function money(n) { return n.toLocaleString('en-IN'); }
+const DETAILS = {
+  pt: ['Paneer, hung curd, kashmiri chilli, ginger-garlic, mustard oil, capsicum, onion', '6 pieces · 220 g', '1–2', '#E08A3C', '#F4E3C1'],
+  hk: ['Spinach, green peas, potato, paneer, gram flour, breadcrumbs, green chilli', '6 pieces', '2', '#5E9E4B', '#C9E2A0'],
+  pc: ['Roasted peanuts, onion, tomato, green chilli, coriander, lemon, chaat masala', '1 bowl · 180 g', '1–2', '#C98A4B', '#E8CF9C'],
+  tc: ['Chicken on the bone, yoghurt, kashmiri chilli, garam masala, lemon, mustard oil', 'Half bird · 4 pieces', '2', '#C7462E', '#F0B48A'],
+  af: ['Sole fillet, gram flour, carom seeds, red chilli, ginger-garlic, lemon', '8 pieces · 250 g', '2', '#D9A441', '#F3DFA5'],
+  ck: ['Minced chicken, onion, green chilli, coriander, garam masala, oil', '4 skewers', '2', '#A8552F', '#E6B07E'],
+  dm: ['Black urad dal, kidney beans, butter, cream, tomato, ginger-garlic', '1 bowl · 350 ml', '2', '#5A2E1E', '#C98A5C'],
+  mk: ['Paneer and potato dumplings, cashew, cream, tomato, cardamom', '4 koftas · 350 ml', '2', '#E0A24A', '#F6E2B8'],
+  cm: ['Chickpeas, onion, tomato, dried mango, ginger, green chilli, coriander', '1 bowl · 350 ml', '2', '#A9652E', '#E3B579'],
+  bc: ['Tandoori chicken, tomato, butter, cream, cashew, fenugreek leaves', '1 bowl · 380 ml', '2', '#D9622B', '#F5C08E'],
+  rj: ['Mutton on the bone, kashmiri chilli, onion, tomato, fennel, dry ginger, mustard oil', '1 bowl · 400 ml', '2', '#8E2A1C', '#D46A4A'],
+  ec: ['Boiled eggs, onion, tomato, red chilli, turmeric, curry leaves', '3 eggs · 300 ml', '1–2', '#C9772F', '#FBE7A1'],
+  bn: ['Refined flour, yoghurt, butter, nigella seeds', '4 pieces', '2', '#E8C48A', '#F7E6C4'],
+  tr: ['Whole wheat flour, water, salt', '1 piece', '1', '#C9995B', '#EAD1A6'],
+  jr: ['Basmati rice, cumin, oil, bay leaf', '1 bowl · 300 g', '2', '#F1E7CF', '#C9B48A'],
+  cb: ['Basmati rice, chicken, yoghurt, fried onion, saffron, mint, whole spices', '1 handi · 600 g', '2', '#D99A3E', '#F3D9A0'],
+  gj: ['Milk solids, refined flour, sugar syrup, cardamom, rose water', '2 pieces', '1–2', '#7A2F17', '#C46A3C'],
+  rm: ['Cottage cheese discs, milk, saffron, cardamom, pistachio', '2 pieces', '1–2', '#F4E6B8', '#B8C77A'],
+  kf: ['Reduced milk, saffron, pistachio, cardamom, sugar', '1 stick · 90 g', '1', '#F2D27A', '#9DBA6A'],
+  ml: ['Yoghurt, roasted cumin, black salt, mint', '300 ml', '1', '#EFE8D6', '#8FBF7A'],
+  mg: ['Alphonso mango pulp, yoghurt, sugar, cardamom', '300 ml', '1', '#F2A93B', '#FBD58A'],
+  ns: ['Lime, soda, black salt, sugar syrup', '350 ml', '1', '#D8EFC4', '#8FCB6A'],
+  ch: ['Assam tea, milk, ginger, cardamom, sugar', '150 ml', '1', '#B07A4A', '#E2C29A'],
+  wb: ['Packaged drinking water', '1 litre', '2–3', '#CFE6F2', '#9CC5E0'],
+};
+function info(d) {
+  const x = DETAILS[d.id], drink = d.kind === 'drink';
+  return { name: d.name, price: money(d.price), vc: vegMark(d), vegLabel: d.veg === true ? 'Veg' : d.veg === 'egg' ? 'Egg' : 'Non-veg',
+    best: d.best, spice: ['Not spicy', 'Mild', 'Medium', 'Hot'][d.spice], portion: x[1], serves: x[2], prep: 'About ' + ETA[d.kind] + ' min',
+    ings: x[0].split(', ').map((t) => ({ t })), allergens: d.allergens ? 'Contains ' + d.allergens.toLowerCase() : 'No common allergens',
+    allC: d.allergens ? '#FF8A7A' : '#7FE0B0', c1: x[3], c2: x[4], plateOp: drink ? 0 : 1, glassOp: drink ? 1 : 0 };
+}
+
+const MODE = 'picks';
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { tab: MODE === 'menu' ? 'menu' : 'picks', cat: 'starters', veg: false, all: false, qty: {}, open: '' }; }
+  renderVals() {
+    const s = this.state, by = {};
+    MENU.forEach((d) => { by[d.id] = d; });
+    const setQ = (id, n) => this.setState({ qty: Object.assign({}, this.state.qty, { [id]: Math.max(0, n) }) });
+    const view = (d) => {
+      const f = fit(d), q = s.qty[d.id] || 0;
+      return { name: d.name + (d.best ? '  ·  Bestseller' : ''), price: money(d.price), vc: vegMark(d), q, decOp: q ? 1 : 0.35,
+        fit: f.label, fitC: f.all ? '#7FE0B0' : '#E3C38B', reason: f.youOut ? 'Contains ' + d.allergens.toLowerCase() + '. Others can still order it.' : f.reason,
+        meta: 'ABOUT ' + ETA[d.kind] + ' MIN' + (d.spice ? ' · SPICE ' + d.spice + '/3' : ''),
+        canAdd: !f.youOut, blocked: !!f.youOut, op: f.youOut ? 0.6 : 1,
+        inc: () => setQ(d.id, q + 1), dec: () => setQ(d.id, q - 1), open: () => this.setState({ open: d.id }) };
+    };
+    const O = by[s.open], OV = view(O || MENU[0]);
+    const sh = Object.assign(info(O || MENU[0]), { fit: OV.fit, fitC: OV.fitC, reason: OV.reason, q: OV.q, inc: OV.inc, dec: OV.dec, add: OV.inc,
+      notAdded: OV.canAdd && !OV.q, added: OV.canAdd && OV.q > 0, blocked: OV.blocked });
+    let items;
+    if (s.tab === 'picks') {
+      items = MENU.filter((d) => d.kind !== 'drink' && d.kind !== 'sweet' && !fit(d).youOut).sort((a, b) => fit(b).score - fit(a).score).slice(0, 8).map(view);
+    } else {
+      items = MENU.filter((d) => d.cat === s.cat && (!s.veg || d.veg === true) && (!s.all || fit(d).all)).map(view);
+    }
+    const meal = { pt: 2, dm: 2, cm: 2, jr: 3 }, mealPrice = Object.keys(meal).reduce((a, k) => a + by[k].price * meal[k], 0);
+    const mealIn = Object.keys(meal).every((k) => (s.qty[k] || 0) >= meal[k]);
+    const n = Object.keys(s.qty).reduce((a, k) => a + s.qty[k], 0), total = Object.keys(s.qty).reduce((a, k) => a + s.qty[k] * by[k].price, 0);
+    const C = [['starters', 'Starters'], ['mains', 'Main course'], ['breads', 'Breads & rice'], ['desserts', 'Desserts'], ['drinks', 'Drinks']];
+    const pill = (on) => 'pill' + (on ? ' on' : '');
+    return {
+      tabs: [['picks', 'Table picks'], ['menu', 'Full menu']].map(([id, label]) => ({ label, on: s.tab === id ? 'true' : 'false', cls: pill(s.tab === id), pick: () => this.setState({ tab: id }) })),
+      cats: C.map(([id, label]) => ({ label, on: s.cat === id ? 'true' : 'false', cls: pill(s.cat === id), pick: () => this.setState({ cat: id }) })),
+      isPicks: s.tab === 'picks', isMenu: s.tab === 'menu', items,
+      vegCls: pill(s.veg), vegOn: s.veg ? 'true' : 'false', toggleVeg: () => this.setState({ veg: !s.veg }),
+      allCls: pill(s.all), allOn: s.all ? 'true' : 'false', toggleAll: () => this.setState({ all: !s.all }),
+      mealPrice: money(mealPrice), mealBtn: mealIn ? 'ADDED' : 'ADD THE MEAL',
+      addMeal: () => { const qty = Object.assign({}, this.state.qty); Object.keys(meal).forEach((k) => { qty[k] = Math.max(qty[k] || 0, meal[k]); }); this.setState({ qty }); },
+      hasOpen: !!O, sh, close: () => this.setState({ open: '' }),
+      hasCart: n > 0, noCart: n === 0, cartLabel: n + (n === 1 ? ' dish' : ' dishes') + ' · ₹' + money(total) + ' · Review',
+    };
+  }
+}
+</script>
+</body>
+</html>

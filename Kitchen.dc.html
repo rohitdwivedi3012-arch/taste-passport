@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Food Passport — Kitchen display</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter+Tight:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#08080A}
+.dish{display:flex;gap:10px;align-items:flex-start;width:100%;min-height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+a{color:#E3C38B}a:hover{color:#F3DDB0}
+.fp-foil{background:linear-gradient(115deg,#7A5A2E 0%,#E9CF9D 28%,#A57E45 48%,#F3DDB0 66%,#8C6A3A 100%)}
+.fp-leather{background-color:#15130F;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,0.018) 0 2px,transparent 2px 6px)}
+.cta{display:flex;align-items:center;justify-content:space-between;width:100%;height:60px;box-sizing:border-box;border-radius:18px;background:#F4F1EA;color:#0A0A0B;padding:0 8px 0 24px;font:600 17px 'Inter Tight',system-ui,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .15s ease;flex:none}
+.cta:hover{color:#0A0A0B}.cta:active{transform:scale(0.98)}
+.cta .ck{width:44px;height:44px;border-radius:13px;background:#0A0A0B;display:flex;align-items:center;justify-content:center;flex:none}
+.cta.gold{background:#E3C38B}
+.off{height:60px;border-radius:18px;background:#16161A;border:1px dashed rgba(255,255,255,0.12);color:#8A8781;display:flex;align-items:center;justify-content:center;font:500 14px 'Inter Tight',sans-serif;flex:none}
+.sec{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;box-sizing:border-box;border-radius:16px;background:#131316;border:1px solid rgba(255,255,255,0.1);color:#F4F1EA;font:600 15px 'Inter Tight',sans-serif;text-decoration:none;cursor:pointer;padding:0 16px}
+.sec:hover{color:#F4F1EA;border-color:rgba(227,195,139,0.4)}
+.ghost{display:flex;align-items:center;justify-content:center;min-height:44px;color:#E3C38B;font:500 14px 'Inter Tight',sans-serif;text-decoration:none;background:none;border:0;cursor:pointer;padding:0 8px}
+.mono{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1.5px;color:#8A8781}
+.h1{margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:38px;line-height:1.02;letter-spacing:-0.3px}
+.h1 i{color:#E3C38B}
+.p{margin:0;font-size:15px;line-height:1.45;color:#A09D96}
+.card{border-radius:16px;background:#131316;border:1px solid rgba(255,255,255,0.08)}
+.pill{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,0.1);background:#0F0F12;color:#D8D4CC;font:500 14px 'Inter Tight',sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px;box-sizing:border-box}
+.pill.on{background:#2A2418;border-color:#E3C38B;color:#F3DDB0}
+.pill.x{text-decoration:line-through;color:#6E6B66}
+.fld{width:100%;box-sizing:border-box;height:58px;border-radius:16px;background:#131316;border:1px solid rgba(255,255,255,0.08);padding:0 18px;color:#F4F1EA;font:500 17px 'Inter Tight',sans-serif;outline:none}
+.fld:focus{border-color:#E3C38B}
+.back{width:44px;height:44px;margin-left:-12px;display:flex;align-items:center;justify-content:center}
+.row{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;padding:12px 14px;border-radius:16px;border:1px solid rgba(255,255,255,0.08);background:#131316;color:#F4F1EA;font:inherit;text-align:left;cursor:pointer}
+.qb{width:36px;height:36px;border:0;background:transparent;color:#E3C38B;font:600 18px 'Inter Tight',sans-serif;cursor:pointer}
+.add{height:36px;padding:0 16px;border-radius:12px;border:1px solid #E3C38B;background:#16161A;color:#E3C38B;font:600 13px 'Inter Tight',sans-serif;letter-spacing:1px;cursor:pointer}
+.scroll{flex:1;min-height:0;overflow-y:auto;margin:0 -24px;padding:0 24px;scrollbar-width:none}
+.vm{width:12px;height:12px;flex:none;box-sizing:border-box;border:1.5px solid;border-radius:2px;display:inline-flex;align-items:center;justify-content:center}
+.vm span{width:5px;height:5px;border-radius:50%}
+.tick{width:22px;height:22px;flex:none;box-sizing:border-box;border-radius:7px;display:flex;align-items:center;justify-content:center}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #E3C38B;outline-offset:3px}
+@keyframes fpStamp{0%{transform:scale(1.6) rotate(-8deg);opacity:0}60%{transform:scale(0.94) rotate(-8deg);opacity:1}100%{transform:scale(1) rotate(-8deg);opacity:1}}
+.fp-stamp{animation:fpStamp .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes fpUp{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
+.fp-up{animation:fpUp .3s ease both}
+@media (prefers-reduced-motion:reduce){.fp-stamp,.fp-up{animation:none}}
+</style>
+</helmet>
+<div style="position: relative; width: 1280px; height: 800px; box-sizing: border-box; padding: 20px 24px 28px; background: #08080A; font-family: 'Inter Tight', system-ui, sans-serif; color: #F4F1EA; display: flex; flex-direction: column; gap: 16px; overflow: hidden">
+<div style="display: flex; align-items: center; justify-content: space-between; height: 44px; flex: none"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 3px; color: #E3C38B">FOOD PASSPORT · KITCHEN</span><span class="mono">TANDOOR TALES · 8:42 PM · 3 OPEN TICKETS</span></div>
+<div style="flex: 1; min-height: 0; display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 16px">
+<sc-for list="{{ tickets }}" as="t" hint-placeholder-count="3">
+<div class="card" style="padding: 18px; display: flex; flex-direction: column; gap: 12px; border-color: {{ t.bd }}">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-family: 'Instrument Serif', serif; font-size: 34px">{{ t.table }}</span><span class="mono" style="color: {{ t.tagC }}">{{ t.tag }}</span></div>
+<sc-for list="{{ t.alerts }}" as="a" hint-placeholder-count="1"><div style="padding: 10px 12px; border-radius: 12px; background: {{ a.bg }}; border: 1px solid {{ a.bd }}; display: flex; flex-direction: column; gap: 2px"><span class="mono" style="color: {{ a.c }}">{{ a.level }}</span><span style="font-size: 15px; font-weight: 600">{{ a.text }}</span></div></sc-for>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{ t.items }}" as="i" hint-placeholder-count="4"><div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 17px"><span><b>{{ i.q }}×</b> {{ i.name }}<span style="display: block; font-size: 13px; color: #A09D96">{{ i.note }}</span></span><span class="mono" style="color: {{ i.c }}">{{ i.st }}</span></div></sc-for>
+</div>
+<button type="button" class="sec" onClick="{{ t.bump }}" style="margin-top: auto">{{ t.btn }}</button>
+</div>
+</sc-for>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { stage: { t12: 0, t7: 1, t3: 0 } }; }
+  renderVals() {
+    const s = this.state, ST = ['NEW', 'COOKING', 'SERVED'], SC = ['#E3C38B', '#9DB4FF', '#7FE0B0'];
+    const mk = (id, table, tag, alerts, items) => {
+      const st = s.stage[id];
+      return { table, tag, tagC: id === 't12' ? '#E3C38B' : '#8A8781', bd: alerts.some((a) => a.level.indexOf('SEVERE') === 0) ? 'rgba(255,138,122,0.55)' : 'rgba(255,255,255,0.08)', alerts,
+        items: items.map(([q, name, note]) => ({ q, name, note, st: ST[st], c: SC[st] })),
+        btn: st === 0 ? 'Start cooking' : st === 1 ? 'Mark served' : 'Served · clear ticket',
+        bump: () => this.setState({ stage: Object.assign({}, s.stage, { [id]: Math.min(2, st + 1) }) }) };
+    };
+    const sev = (text) => ({ level: 'SEVERE ALLERGY', text, bg: 'rgba(255,138,122,0.12)', bd: 'rgba(255,138,122,0.5)', c: '#FF8A7A' });
+    const avoid = (text) => ({ level: 'AVOID', text, bg: 'rgba(227,195,139,0.08)', bd: 'rgba(227,195,139,0.35)', c: '#E3C38B' });
+    return { tickets: [
+      mk('t12', 'Table 12', 'PART 1 · MORE TO FOLLOW', [sev('Aarav · no peanuts anywhere on this table'), avoid('Zoya · no gluten · naan is not for her')], [
+        [2, 'Paneer Tikka', 'Aarav · Meera'], [1, 'Tandoori Chicken (half)', 'Aarav'], [2, 'Dal Makhani', 'Meera · vegetarian'], [1, 'Butter Naan basket', 'Kabir · not for Zoya'], [2, 'Jeera Rice', 'Kabir · mild']]),
+      mk('t7', 'Table 7', 'WAITER ORDER', [], [[2, 'Butter Chicken', ''], [4, 'Tandoori Roti', ''], [1, 'Masala Lassi', '']]),
+      mk('t3', 'Table 3', 'FOOD PASSPORT', [avoid('Guest · vegan · no dairy in any dish')], [[1, 'Chana Masala', 'vegan'], [2, 'Tandoori Roti', 'no butter']]),
+    ] };
+  }
+}
+</script>
+</body>
+</html>
