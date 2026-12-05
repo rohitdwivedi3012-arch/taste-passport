@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Food Passport — Taste graph</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter+Tight:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#08080A}
+.dish{display:flex;gap:10px;align-items:flex-start;width:100%;min-height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+a{color:#E3C38B}a:hover{color:#F3DDB0}
+.fp-foil{background:linear-gradient(115deg,#7A5A2E 0%,#E9CF9D 28%,#A57E45 48%,#F3DDB0 66%,#8C6A3A 100%)}
+.fp-leather{background-color:#15130F;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,0.018) 0 2px,transparent 2px 6px)}
+.cta{display:flex;align-items:center;justify-content:space-between;width:100%;height:60px;box-sizing:border-box;border-radius:18px;background:#F4F1EA;color:#0A0A0B;padding:0 8px 0 24px;font:600 17px 'Inter Tight',system-ui,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .15s ease;flex:none}
+.cta:hover{color:#0A0A0B}.cta:active{transform:scale(0.98)}
+.cta .ck{width:44px;height:44px;border-radius:13px;background:#0A0A0B;display:flex;align-items:center;justify-content:center;flex:none}
+.cta.gold{background:#E3C38B}
+.off{height:60px;border-radius:18px;background:#16161A;border:1px dashed rgba(255,255,255,0.12);color:#8A8781;display:flex;align-items:center;justify-content:center;font:500 14px 'Inter Tight',sans-serif;flex:none}
+.sec{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;box-sizing:border-box;border-radius:16px;background:#131316;border:1px solid rgba(255,255,255,0.1);color:#F4F1EA;font:600 15px 'Inter Tight',sans-serif;text-decoration:none;cursor:pointer;padding:0 16px}
+.sec:hover{color:#F4F1EA;border-color:rgba(227,195,139,0.4)}
+.ghost{display:flex;align-items:center;justify-content:center;min-height:44px;color:#E3C38B;font:500 14px 'Inter Tight',sans-serif;text-decoration:none;background:none;border:0;cursor:pointer;padding:0 8px}
+.mono{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1.5px;color:#8A8781}
+.h1{margin:0;font-family:'Instrument Serif',serif;font-weight:400;font-size:38px;line-height:1.02;letter-spacing:-0.3px}
+.h1 i{color:#E3C38B}
+.p{margin:0;font-size:15px;line-height:1.45;color:#A09D96}
+.card{border-radius:16px;background:#131316;border:1px solid rgba(255,255,255,0.08)}
+.pill{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,0.1);background:#0F0F12;color:#D8D4CC;font:500 14px 'Inter Tight',sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px;box-sizing:border-box}
+.pill.on{background:#2A2418;border-color:#E3C38B;color:#F3DDB0}
+.pill.x{text-decoration:line-through;color:#6E6B66}
+.fld{width:100%;box-sizing:border-box;height:58px;border-radius:16px;background:#131316;border:1px solid rgba(255,255,255,0.08);padding:0 18px;color:#F4F1EA;font:500 17px 'Inter Tight',sans-serif;outline:none}
+.fld:focus{border-color:#E3C38B}
+.back{width:44px;height:44px;margin-left:-12px;display:flex;align-items:center;justify-content:center}
+.row{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;padding:12px 14px;border-radius:16px;border:1px solid rgba(255,255,255,0.08);background:#131316;color:#F4F1EA;font:inherit;text-align:left;cursor:pointer}
+.qb{width:36px;height:36px;border:0;background:transparent;color:#E3C38B;font:600 18px 'Inter Tight',sans-serif;cursor:pointer}
+.add{height:36px;padding:0 16px;border-radius:12px;border:1px solid #E3C38B;background:#16161A;color:#E3C38B;font:600 13px 'Inter Tight',sans-serif;letter-spacing:1px;cursor:pointer}
+.scroll{flex:1;min-height:0;overflow-y:auto;margin:0 -24px;padding:0 24px;scrollbar-width:none}
+.vm{width:12px;height:12px;flex:none;box-sizing:border-box;border:1.5px solid;border-radius:2px;display:inline-flex;align-items:center;justify-content:center}
+.vm span{width:5px;height:5px;border-radius:50%}
+.tick{width:22px;height:22px;flex:none;box-sizing:border-box;border-radius:7px;display:flex;align-items:center;justify-content:center}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #E3C38B;outline-offset:3px}
+@keyframes fpStamp{0%{transform:scale(1.6) rotate(-8deg);opacity:0}60%{transform:scale(0.94) rotate(-8deg);opacity:1}100%{transform:scale(1) rotate(-8deg);opacity:1}}
+.fp-stamp{animation:fpStamp .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes fpUp{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
+.fp-up{animation:fpUp .3s ease both}
+@media (prefers-reduced-motion:reduce){.fp-stamp,.fp-up{animation:none}}
+@keyframes fpHalo{from{transform:scale(1);opacity:.65}to{transform:scale(1.9);opacity:0}}
+.fp-halo{animation:fpHalo 2.4s ease-out infinite}
+@keyframes fpFlow{to{background-position:12px 0}}
+.fp-flow{background-image:repeating-linear-gradient(90deg,#E3C38B 0 6px,transparent 6px 12px)!important;background-color:transparent!important;animation:fpFlow .6s linear infinite}
+@keyframes fpShimmer{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+.fp-aura{background:linear-gradient(90deg,#F2A07B,#E3C38B,#7FE0B0,#9DB4FF,#F2A07B);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:fpShimmer 6s linear infinite}
+@media (prefers-reduced-motion:reduce){.fp-halo,.fp-flow,.fp-aura{animation:none}}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; padding: 20px 24px 28px; background: #08080A; font-family: 'Inter Tight', system-ui, sans-serif; color: #F4F1EA; display: flex; flex-direction: column; gap: 16px; overflow: hidden">
+<div style="display: flex; align-items: center; justify-content: space-between; height: 44px; flex: none">
+<a class="back" href="MyPassport.dc.html" aria-label="Back"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M14 4l-7 7 7 7" stroke="#F4F1EA" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+<span class="mono">TASTE GRAPH · OPTIONAL</span>
+<span style="width: 32px"></span>
+</div>
+<div class="fp-leather" style="flex: none; border-radius: 18px; border: 1px solid rgba(227,195,139,0.3); padding: 12px 14px; display: flex; align-items: center; gap: 12px">
+<span style="flex: 1; display: flex; flex-direction: column; gap: 3px"><span class="mono" style="color: #A08560">YOUR FOOD AURA</span><span class="fp-aura" style="font-family: 'Instrument Serif', serif; font-size: 26px; line-height: 1">{{ aura }}</span><span class="mono" style="font-size: 10px; color: #A09D96">{{ auraSub }}</span></span>
+<button type="button" class="add" onClick="{{ share }}" style="flex: none; height: 40px">{{ shareLabel }}</button>
+</div>
+<div style="display: flex; gap: 6px; overflow-x: auto; flex: none; scrollbar-width: none"><sc-for list="{{ queries }}" as="q" hint-placeholder-count="5"><button type="button" class="{{ q.cls }}" onClick="{{ q.pick }}" aria-pressed="{{ q.on }}" style="flex: none; min-height: 36px; font-size: 13px">{{ q.label }}</button></sc-for></div>
+<div style="flex: none; border-radius: 14px; background: #0D0D10; border: 1px solid rgba(255,255,255,0.08); padding: 8px 12px; display: flex; flex-direction: column; gap: 3px"><span class="mono" style="font-size: 10px; line-height: 1.45; color: #D8D4CC; letter-spacing: 0.3px; white-space: pre-wrap"><span style="color: #E3C38B">$ </span>{{ cypher }}</span><span class="mono" style="font-size: 10px; color: #7FE0B0; letter-spacing: 0.5px">{{ stats }}</span></div>
+<div ref="{{ stageRef }}" onPointerMove="{{ stageMove }}" onPointerUp="{{ stageUp }}" onPointerLeave="{{ stageUp }}" onPointerCancel="{{ stageUp }}" style="position: relative; width: 342px; height: 300px; flex: none; border-radius: 18px; border: 1px solid rgba(255,255,255,0.08); background-color: #0D0D10; background-image: radial-gradient(rgba(244,241,234,0.07) 1px, transparent 1px); background-size: 18px 18px; overflow: hidden; touch-action: none; user-select: none" role="group" aria-label="Taste graph. Drag circles to move them.">
+<sc-for list="{{ edges }}" as="e" hint-placeholder-count="0"><span class="{{ e.cls }}" style="position: absolute; left: {{ e.x }}px; top: {{ e.y }}px; width: {{ e.len }}px; height: {{ e.h }}px; background-color: {{ e.color }}; transform: rotate({{ e.angle }}deg); transform-origin: 0 50%; opacity: {{ e.op }}; pointer-events: none"><span style="position: absolute; right: -2px; top: {{ e.at }}px; width: 0; height: 0; border-left: 7px solid {{ e.head }}; border-top: 4px solid transparent; border-bottom: 4px solid transparent"></span></span></sc-for>
+<sc-for list="{{ edges }}" as="e" hint-placeholder-count="0"><span class="mono" style="position: absolute; left: {{ e.mx }}px; top: {{ e.my }}px; transform: translate(-50%, -50%); padding: 1px 4px; border-radius: 4px; background: #0D0D10; font-size: 8.5px; letter-spacing: 0.4px; color: {{ e.labelC }}; opacity: {{ e.op }}; white-space: nowrap; pointer-events: none">{{ e.type }}</span></sc-for>
+<sc-for list="{{ nodes }}" as="n" hint-placeholder-count="0"><button type="button" onPointerDown="{{ n.down }}" onClick="{{ n.tap }}" aria-pressed="{{ n.pressed }}" aria-label="{{ n.aria }}" style="position: absolute; left: {{ n.left }}px; top: {{ n.top }}px; width: {{ n.d }}px; height: {{ n.d }}px; box-sizing: border-box; border-radius: 50%; border: {{ n.bw }}px {{ n.bs }} {{ n.ring }}; background: {{ n.fill }}; color: {{ n.fg }}; font: 600 9.5px/1.1 'Inter Tight', sans-serif; display: flex; align-items: center; justify-content: center; text-align: center; padding: 4px; cursor: grab; opacity: {{ n.op }}; box-shadow: 0 0 {{ n.glow }}px {{ n.fill }}; transform: scale({{ n.scale }}); transition: opacity .25s ease, box-shadow .25s ease, transform .15s ease; touch-action: none">
+<sc-if value="{{ n.isYou }}" hint-placeholder-val="{{ false }}"><span class="fp-halo" style="position: absolute; inset: -3px; border-radius: 50%; border: 1.5px solid #E3C38B; pointer-events: none"></span></sc-if>{{ n.caption }}</button></sc-for>
+<button type="button" onClick="{{ shake }}" aria-label="Shake the graph" style="position: absolute; right: 6px; top: 6px; width: 44px; height: 44px; border: 0; border-radius: 12px; background: rgba(13,13,16,0.7); cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 7c2-3 4 3 6 0s4 3 6 0M4 13c2-3 4 3 6 0s4 3 6 0" stroke="#E3C38B" stroke-width="1.6" stroke-linecap="round"></path></svg></button>
+<span class="mono" style="position: absolute; left: 10px; bottom: 8px; font-size: 9.5px; color: #8A8781; opacity: {{ hintOp }}; transition: opacity .4s ease; pointer-events: none">DRAG ANYTHING · TAP FOR DETAILS</span>
+</div>
+<div class="card" style="flex: 1; min-height: 0; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; overflow: hidden">
+<sc-if value="{{ hasSel }}" hint-placeholder-val="{{ false }}"><div style="display: flex; align-items: center; gap: 8px"><span style="height: 22px; padding: 0 8px; border-radius: 999px; background: {{ selBg }}; color: #0A0A0B; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center">{{ selLabel }}</span><span style="font-family: 'Instrument Serif', serif; font-size: 22px; line-height: 1">{{ selName }}</span></div>
+<sc-for list="{{ props }}" as="p" hint-placeholder-count="3"><div style="display: flex; justify-content: space-between; gap: 10px; font-size: 12.5px"><span class="mono" style="font-size: 10.5px">{{ p.k }}</span><span style="color: #D8D4CC; text-align: right">{{ p.v }}</span></div></sc-for></sc-if>
+<sc-if value="{{ noSel }}" hint-placeholder-val="{{ true }}"><span style="font-size: 14px; line-height: 1.45; color: #D8D4CC">{{ answer }}</span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{ legend }}" as="l" hint-placeholder-count="5"><span style="display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 999px; border: 1px {{ l.bs }} {{ l.bd }}; background: {{ l.bg }}; color: {{ l.fg }}; font-size: 11px; font-weight: 600">{{ l.label }}</span></sc-for></div></sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { q: 'all', sel: '', f: 0, copied: false, touched: false };
+    this.W = 342; this.H = 300;
+    this.L = {
+      Person: { fill: '#F4F1EA', ring: '#E3C38B' }, Dish: { fill: '#F2A07B', ring: '#C9774F' }, Flavour: { fill: '#7FE0B0', ring: '#4FAE82' },
+      Allergen: { fill: '#FF8A7A', ring: '#C95A4C' }, Restaurant: { fill: '#9DB4FF', ring: '#6E86D1' }, Locked: { fill: 'transparent', ring: '#8A8781' },
+    };
+    this.N = [
+      { id: 'you', label: 'Person', caption: 'You', x: 171, y: 150, r: 30, props: [['name', 'You'], ['passport', 'FP·0427'], ['stamps', '5'], ['spice', '4 / 5']] },
+      { id: 'smoky', label: 'Flavour', caption: 'Smoky', x: 171, y: 42, r: 24, props: [['name', 'Smoky'], ['strength', 'strong · 9 signals'], ['from', 'ratings, Zomato']] },
+      { id: 'pt', label: 'Dish', caption: 'Paneer Tikka', x: 66, y: 80, r: 27, props: [['name', 'Paneer Tikka'], ['your rating', 'Loved · "Smoky"'], ['ordered', '3 times'], ['spice', '1 / 3']] },
+      { id: 'tc', label: 'Dish', caption: 'Tandoori Chicken', x: 276, y: 80, r: 27, props: [['name', 'Tandoori Chicken'], ['ordered', '4 times'], ['last', '12 days ago'], ['spice', '2 / 3']] },
+      { id: 'spicy', label: 'Flavour', caption: 'Spicy', x: 304, y: 178, r: 22, props: [['name', 'Spicy'], ['strength', 'medium · 6 signals'], ['from', 'swipes, orders']] },
+      { id: 'dm', label: 'Dish', caption: 'Dal Makhani', x: 42, y: 190, r: 26, props: [['name', 'Dal Makhani'], ['ordered', '2 times'], ['your rating', '"Rich and creamy"']] },
+      { id: 'creamy', label: 'Flavour', caption: 'Creamy', x: 100, y: 258, r: 22, props: [['name', 'Creamy'], ['strength', 'still learning · 2 signals'], ['from', 'ratings']] },
+      { id: 'tt', label: 'Restaurant', caption: 'Tandoor Tales', x: 178, y: 262, r: 26, props: [['name', 'Tandoor Tales'], ['visits', '4'], ['area', 'Indiranagar']] },
+      { id: 'peanuts', label: 'Allergen', caption: 'Peanuts', x: 250, y: 262, r: 23, props: [['name', 'Peanuts'], ['severity', 'SEVERE · hard block'], ['set by', 'you, never by an app']] },
+      { id: 'pc', label: 'Dish', caption: 'Peanut Chaat', x: 316, y: 268, r: 21, props: [['name', 'Masala Peanut Chaat'], ['shown to you', 'never'], ['contains', 'peanuts']] },
+      { id: 'sweet', label: 'Locked', caption: 'Desserts ?', x: 30, y: 30, r: 20, props: [['name', 'Desserts'], ['status', 'locked'], ['unlock', 'rate 1 dessert']] },
+      { id: 'sea', label: 'Locked', caption: 'Seafood ?', x: 30, y: 270, r: 20, props: [['name', 'Seafood'], ['status', 'locked'], ['unlock', 'order 1 seafood dish']] },
+    ];
+    this.E = [
+      ['you', 'pt', 'LOVED'], ['you', 'tc', 'ORDERED ×4'], ['you', 'smoky', 'LIKES'], ['you', 'spicy', 'LIKES'], ['you', 'dm', 'ORDERED ×2'],
+      ['you', 'peanuts', 'AVOIDS'], ['you', 'tt', 'VISITED ×4'], ['pt', 'smoky', 'TASTES'], ['tc', 'smoky', 'TASTES'], ['tc', 'spicy', 'TASTES'],
+      ['dm', 'creamy', 'TASTES'], ['pc', 'peanuts', 'CONTAINS'], ['you', 'sweet', 'LEARNING'], ['you', 'sea', 'LEARNING'],
+    ];
+    this.by = {};
+    this.N.forEach((n) => { n.vx = 0; n.vy = 0; this.by[n.id] = n; });
+    this.drag = null; this.suppress = false; this.raf = null;
+    this.tick = this.tick.bind(this);
+    this.stageRef = (el) => { this.stage = el; };
+  }
+  componentDidMount() { this.start(); }
+  componentWillUnmount() { if (this.raf && typeof cancelAnimationFrame !== 'undefined') cancelAnimationFrame(this.raf); this.raf = null; }
+  start() { if (!this.raf && typeof requestAnimationFrame !== 'undefined') this.raf = requestAnimationFrame(this.tick); }
+  step() {
+    const N = this.N, W = this.W, H = this.H;
+    N.forEach((n) => { n.ax = (171 - n.x) * 0.0015; n.ay = (150 - n.y) * 0.0015; });
+    for (let i = 0; i < N.length; i++) for (let j = i + 1; j < N.length; j++) {
+      const a = N[i], b = N[j], dx = b.x - a.x, dy = b.y - a.y, d2 = Math.max(dx * dx + dy * dy, 25), d = Math.sqrt(d2);
+      const f = Math.min(2.2, 1400 / d2), fx = dx / d * f, fy = dy / d * f;
+      a.ax -= fx; a.ay -= fy; b.ax += fx; b.ay += fy;
+    }
+    this.E.forEach(([p, q, t]) => {
+      const a = this.by[p], b = this.by[q], dx = b.x - a.x, dy = b.y - a.y, d = Math.max(1, Math.sqrt(dx * dx + dy * dy));
+      const rest = t === 'LEARNING' ? 120 : p === 'you' ? 100 : 70, f = (d - rest) * 0.012, fx = dx / d * f, fy = dy / d * f;
+      a.ax += fx; a.ay += fy; b.ax -= fx; b.ay -= fy;
+    });
+    let energy = 0;
+    N.forEach((n) => {
+      if (this.drag && this.drag.id === n.id) { n.vx = 0; n.vy = 0; return; }
+      n.vx = (n.vx + n.ax) * 0.84; n.vy = (n.vy + n.ay) * 0.84;
+      const nx = n.x + n.vx, ny = n.y + n.vy;
+      n.x = Math.max(n.r, Math.min(W - n.r, nx)); n.y = Math.max(n.r, Math.min(H - n.r, ny));
+      if (n.x !== nx) n.vx = 0;
+      if (n.y !== ny) n.vy = 0;
+      energy += Math.abs(n.vx) + Math.abs(n.vy);
+    });
+    return energy;
+  }
+  tick() {
+    this.raf = null;
+    const energy = this.step();
+    this.setState({ f: this.state.f + 1 });
+    if (energy > 0.25 || this.drag) this.start();
+  }
+  point(e) {
+    const r = this.stage.getBoundingClientRect(), sx = r.width / this.W || 1, sy = r.height / this.H || 1;
+    return { x: (e.clientX - r.left) / sx, y: (e.clientY - r.top) / sy };
+  }
+  renderVals() {
+    const s = this.state, L = this.L, by = this.by;
+    const Q = {
+      all: { label: 'Everything', cypher: 'MATCH (n)-[r]->(m)\nRETURN n, r, m', show: null, answer: 'Everything your passport knows, and how it connects. Drag things around; it springs back.' },
+      love: { label: 'What I love', cypher: "MATCH (:Person {name:'You'})\n  -[:LOVED|ORDERED|LIKES]->(n) RETURN n", show: ['you', 'pt', 'tc', 'dm', 'smoky', 'spicy'], answer: 'Smoky, tandoor, a bit of heat. That is your whole personality at dinner.' },
+      why: { label: 'Why Tandoori Chicken?', cypher: "MATCH p=(:Person {name:'You'})-[:LIKES]->\n  (:Flavour)<-[:TASTES]-(:Dish {name:'Tandoori Chicken'})\nRETURN p", show: ['you', 'smoky', 'spicy', 'tc'], answer: 'It tastes smoky and spicy, two flavours you like. That is why it keeps showing up for you.' },
+      avoid: { label: 'Kept away', cypher: "MATCH (:Person {name:'You'})-[:AVOIDS]->(a)\n  <-[:CONTAINS]-(d:Dish) RETURN a, d", show: ['you', 'peanuts', 'pc'], answer: 'Masala Peanut Chaat contains peanuts, so it is never picked or added for you. Non-negotiable.' },
+      locked: { label: 'Still learning', cypher: "MATCH (:Person {name:'You'})-[:LEARNING]->(x)\nRETURN x", show: ['you', 'sweet', 'sea'], answer: 'Two parts of your taste are still a mystery. Rate a dessert or order seafood to unlock them.' },
+    };
+    const q = Q[s.q], lit = (id) => !q.show || q.show.indexOf(id) >= 0;
+    const edges = this.E.map(([a, b, type]) => {
+      const A = by[a], B = by[b], dx = B.x - A.x, dy = B.y - A.y, len = Math.max(1, Math.sqrt(dx * dx + dy * dy)), ux = dx / len, uy = dy / len;
+      const x1 = A.x + ux * A.r, y1 = A.y + uy * A.r, x2 = B.x - ux * (B.r + 2), y2 = B.y - uy * (B.r + 2);
+      const on = lit(a) && lit(b), hot = (s.sel && (a === s.sel || b === s.sel)) || (q.show && on), red = type === 'AVOIDS' || type === 'CONTAINS', ghost = type === 'LEARNING';
+      const color = red ? '#FF8A7A' : ghost ? '#4A4844' : hot ? '#E3C38B' : '#5E5B56';
+      return { x: Math.round(x1), y: Math.round(y1), len: Math.max(0, Math.round(Math.sqrt((x2 - x1) ** 2 + (y2 - y1) ** 2))), angle: Math.round(Math.atan2(y2 - y1, x2 - x1) * 1800 / Math.PI) / 10,
+        mx: Math.round((x1 + x2) / 2), my: Math.round((y1 + y2) / 2), type, color, head: color, h: hot && !red ? 2 : 1.5, at: hot && !red ? -3 : -3.25,
+        cls: hot && !red && !ghost ? 'fp-flow' : '', labelC: hot ? '#F3DDB0' : '#8A8781', op: on ? 1 : 0.12 };
+    });
+    const nodes = this.N.map((n) => {
+      const sel = s.sel === n.id, on = lit(n.id), locked = n.label === 'Locked', dragging = this.drag && this.drag.id === n.id;
+      return { left: Math.round(n.x - n.r), top: Math.round(n.y - n.r), d: n.r * 2, caption: n.caption, fill: L[n.label].fill, ring: sel ? '#FFFFFF' : L[n.label].ring,
+        bw: sel ? 3 : locked ? 1.5 : 2, bs: locked ? 'dashed' : 'solid', fg: locked ? '#A09D96' : '#0A0A0B', isYou: n.id === 'you',
+        op: on ? 1 : 0.18, glow: locked ? 0 : sel || dragging ? 18 : on && q.show ? 10 : 0, scale: dragging ? 1.12 : 1,
+        pressed: sel ? 'true' : 'false', aria: (locked ? 'Locked: ' : n.label + ': ') + n.props[0][1],
+        down: (e) => { this.drag = { id: n.id, sx: e.clientX, sy: e.clientY, moved: false }; this.start(); },
+        tap: () => { if (this.suppress) { this.suppress = false; return; } this.setState({ sel: sel ? '' : n.id }); } };
+    });
+    const visible = this.N.filter((n) => lit(n.id)), rels = this.E.filter(([a, b]) => lit(a) && lit(b)).length, counts = {};
+    visible.forEach((n) => { counts[n.label] = (counts[n.label] || 0) + 1; });
+    const S = by[s.sel];
+    return {
+      aura: 'Smoky main character', auraSub: 'SMOKY 9 · SPICY 6 · CREAMY 2 · PEANUTS BLOCKED',
+      share: () => this.setState({ copied: true }), shareLabel: s.copied ? 'COPIED' : 'SHARE MY AURA',
+      queries: Object.keys(Q).map((k) => ({ label: Q[k].label, on: s.q === k ? 'true' : 'false', cls: 'pill' + (s.q === k ? ' on' : ''), pick: () => this.setState({ q: k, sel: '' }) })),
+      cypher: q.cypher, stats: visible.length + ' nodes, ' + rels + (rels === 1 ? ' relationship' : ' relationships') + ' · streamed in 2 ms',
+      edges, nodes, answer: q.answer, hintOp: s.touched ? 0 : 1,
+      legend: Object.keys(counts).map((k) => ({ label: k + ' (' + counts[k] + ')', bg: L[k].fill, fg: k === 'Locked' ? '#A09D96' : '#0A0A0B', bd: L[k].ring, bs: k === 'Locked' ? 'dashed' : 'solid' })),
+      hasSel: !!S, noSel: !S, selName: S ? S.props[0][1] : '', selLabel: S ? ':' + S.label : '', selBg: S ? (S.label === 'Locked' ? '#8A8781' : L[S.label].fill) : '#FFF',
+      props: S ? S.props.slice(1).map(([k, v]) => ({ k: k.toUpperCase(), v })) : [],
+      stageRef: this.stageRef,
+      stageMove: (e) => {
+        if (!this.drag || !this.stage) return;
+        const p = this.point(e), n = by[this.drag.id];
+        if (Math.abs(e.clientX - this.drag.sx) + Math.abs(e.clientY - this.drag.sy) > 4) this.drag.moved = true;
+        n.x = Math.max(n.r, Math.min(this.W - n.r, p.x)); n.y = Math.max(n.r, Math.min(this.H - n.r, p.y));
+        if (!s.touched) this.setState({ touched: true });
+        this.start();
+      },
+      stageUp: () => { if (!this.drag) return; if (this.drag.moved) this.suppress = true; this.drag = null; this.start(); },
+      shake: () => {
+        this.N.forEach((n, i) => { const a = i * 2.39996; n.vx = Math.cos(a) * 14; n.vy = Math.sin(a) * 14; });
+        this.setState({ touched: true }); this.start();
+      },
+    };
+  }
+}
+</script>
+</body>
+</html>
